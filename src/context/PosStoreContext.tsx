@@ -72,6 +72,8 @@ interface PosStoreContextValue {
   // Kitchen actions
   markOrderPreparing: (orderId: string) => ActionResult;
   markOrderReady: (orderId: string) => ActionResult;
+  // Reset demo data
+  resetDemoData: () => void;
 }
 
 const PosStoreContext = createContext<PosStoreContextValue | null>(null);
@@ -609,6 +611,15 @@ export const PosStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     [state.orders, state.sessions, updateStore]
   );
 
+  const resetDemoData = useCallback(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_SEED_DATA));
+    } catch {
+      // Ignore quota errors
+    }
+    setState(INITIAL_SEED_DATA);
+  }, []);
+
   return (
     <PosStoreContext.Provider
       value={{
@@ -633,6 +644,7 @@ export const PosStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         closeDiningSession,
         markOrderPreparing,
         markOrderReady,
+        resetDemoData,
       }}
     >
       {children}

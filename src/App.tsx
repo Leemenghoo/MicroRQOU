@@ -4,9 +4,9 @@ import { PosStoreProvider } from './context/PosStoreContext';
 import { PortalPage } from './pages/PortalPage';
 import {
   CashierPlaceholder,
-  CustomerMenuPlaceholder,
   KitchenPlaceholder,
 } from './pages/PlaceholderPages';
+import { CustomerMenuPage } from './pages/customer/CustomerMenuPage';
 import { OwnerLayout } from './pages/owner/OwnerLayout';
 import { OwnerOverviewPage } from './pages/owner/OwnerOverviewPage';
 import { OwnerMenuPage } from './pages/owner/OwnerMenuPage';
@@ -37,7 +37,7 @@ export const App: React.FC = () => {
 
           <Route path="/cashier/*" element={<CashierPlaceholder />} />
           <Route path="/kitchen" element={<KitchenPlaceholder />} />
-          <Route path="/menu/:tableId" element={<CustomerMenuPlaceholder />} />
+          <Route path="/menu/:tableId" element={<CustomerMenuPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>

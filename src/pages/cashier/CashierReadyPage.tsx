@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import { useOutletContext } from 'react-router-dom';
 import { usePosStore } from '../../context/PosStoreContext';
@@ -13,6 +13,12 @@ export const CashierReadyPage: React.FC = () => {
 
   const readyOrders = state.orders.filter((o) => o.status === 'Ready');
   const [errorMsg, setErrorMsg] = useState('');
+
+  useEffect(() => {
+    if (!errorMsg) return;
+    const timer = setTimeout(() => setErrorMsg(''), 3500);
+    return () => clearTimeout(timer);
+  }, [errorMsg]);
 
   // Cancel modal
   const [cancelTarget, setCancelTarget] = useState<Order | null>(null);
@@ -46,8 +52,15 @@ export const CashierReadyPage: React.FC = () => {
       </div>
 
       {errorMsg && (
-        <div className="rounded bg-red-600 px-4 py-2.5 text-sm text-white">
-          {errorMsg}
+        <div className="fixed left-1/2 top-4 z-50 flex -translate-x-1/2 items-center gap-3 rounded bg-red-600 px-4 py-2.5 text-sm text-white shadow-sm">
+          <span>{errorMsg}</span>
+          <button
+            type="button"
+            onClick={() => setErrorMsg('')}
+            className="font-semibold underline"
+          >
+            Dismiss
+          </button>
         </div>
       )}
 

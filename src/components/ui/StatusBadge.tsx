@@ -39,7 +39,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
   const style = VARIANT_STYLES[status] ?? 'bg-gray-600 text-white';
   return (
     <span
-      className={`inline-block rounded px-2 py-0.5 text-xs font-medium ${style} ${className}`}
+      className={`inline-block whitespace-nowrap rounded px-2 py-0.5 text-xs font-medium ${style} ${className}`}
     >
       {label ?? status}
     </span>

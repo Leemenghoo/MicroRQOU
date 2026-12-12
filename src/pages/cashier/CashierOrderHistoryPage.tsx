@@ -85,7 +85,7 @@ export const CashierOrderHistoryPage: React.FC = () => {
             <tbody className="divide-y divide-gray-200">
               {filteredOrders.map((order) => (
                 <tr key={order.id} className="hover:bg-gray-50">
-                  <td className="px-4 py-3 font-medium text-gray-900">
+                  <td className="whitespace-nowrap px-4 py-3 font-medium text-gray-900">
                     <div>{order.reference}</div>
                     {order.editedByCashier && (
                       <StatusBadge
@@ -95,7 +95,9 @@ export const CashierOrderHistoryPage: React.FC = () => {
                       />
                     )}
                   </td>
-                  <td className="px-4 py-3 text-gray-700">{order.tableName}</td>
+                  <td className="whitespace-nowrap px-4 py-3 text-gray-700">
+                    {order.tableName}
+                  </td>
                   <td className="px-4 py-3 text-gray-700">
                     <div>
                       {order.items.map((i) => `${i.quantity}x ${i.name}`).join(', ')}
@@ -111,13 +113,13 @@ export const CashierOrderHistoryPage: React.FC = () => {
                       </p>
                     )}
                   </td>
-                  <td className="px-4 py-3 font-medium text-gray-900">
+                  <td className="whitespace-nowrap px-4 py-3 font-medium text-gray-900">
                     {formatCurrency(order.subtotal, state.restaurant.currency)}
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="whitespace-nowrap px-4 py-3">
                     <StatusBadge status={order.status} />
                   </td>
-                  <td className="px-4 py-3 text-gray-500">
+                  <td className="whitespace-nowrap px-4 py-3 text-gray-500">
                     {formatDateTime(order.createdAt)}
                   </td>
                 </tr>

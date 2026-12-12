@@ -216,9 +216,6 @@ export const OwnerMenuPage: React.FC = () => {
                       )}
                       <div>
                         <p className="font-medium text-gray-900">{item.name}</p>
-                        <p className="line-clamp-1 max-w-xs text-xs text-gray-500">
-                          {item.description}
-                        </p>
                       </div>
                     </div>
                   </td>
@@ -332,17 +329,6 @@ export const OwnerMenuPage: React.FC = () => {
                 placeholder="8.50"
               />
             </div>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700">Description</label>
-            <textarea
-              rows={2}
-              value={form.description}
-              onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-              className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-purple-600 focus:outline-none"
-              placeholder="Short description of ingredients or preparation"
-            />
           </div>
 
           <div>

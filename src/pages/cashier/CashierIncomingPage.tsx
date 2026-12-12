@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Check, Minus, Pencil, Plus, Trash2, X } from 'lucide-react';
 import { usePosStore } from '../../context/PosStoreContext';
 import { Modal } from '../../components/ui/Modal';
@@ -17,6 +17,12 @@ export const CashierIncomingPage: React.FC = () => {
   const pendingOrders = orders.filter((o) => o.status === 'Pending Approval');
 
   const [actionError, setActionError] = useState('');
+
+  useEffect(() => {
+    if (!actionError) return;
+    const timer = setTimeout(() => setActionError(''), 3500);
+    return () => clearTimeout(timer);
+  }, [actionError]);
 
   // Reject modal
   const [rejectTarget, setRejectTarget] = useState<Order | null>(null);
@@ -87,8 +93,15 @@ export const CashierIncomingPage: React.FC = () => {
       </div>
 
       {actionError && (
-        <div className="rounded bg-red-600 px-4 py-2.5 text-sm text-white">
-          {actionError}
+        <div className="fixed left-1/2 top-4 z-50 flex -translate-x-1/2 items-center gap-3 rounded bg-red-600 px-4 py-2.5 text-sm text-white shadow-sm">
+          <span>{actionError}</span>
+          <button
+            type="button"
+            onClick={() => setActionError('')}
+            className="font-semibold underline"
+          >
+            Dismiss
+          </button>
         </div>
       )}
 

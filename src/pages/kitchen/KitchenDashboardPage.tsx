@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ChefHat, Check, Flame } from 'lucide-react';
 import { usePosStore } from '../../context/PosStoreContext';
@@ -12,6 +12,12 @@ export const KitchenDashboardPage: React.FC = () => {
   const { state, markOrderPreparing, markOrderReady } = usePosStore();
   const [activeTab, setActiveTab] = useState<KitchenTab>('all');
   const [errorMsg, setErrorMsg] = useState('');
+
+  useEffect(() => {
+    if (!errorMsg) return;
+    const timer = setTimeout(() => setErrorMsg(''), 3500);
+    return () => clearTimeout(timer);
+  }, [errorMsg]);
 
   const acceptedOrders = useMemo(
     () =>
@@ -215,8 +221,15 @@ export const KitchenDashboardPage: React.FC = () => {
 
       <main className="mx-auto max-w-7xl p-4 sm:p-6">
         {errorMsg && (
-          <div className="mb-4 rounded bg-red-600 px-4 py-2.5 text-sm text-white">
-            {errorMsg}
+          <div className="fixed left-1/2 top-4 z-50 flex -translate-x-1/2 items-center gap-3 rounded bg-red-600 px-4 py-2.5 text-sm text-white shadow-sm">
+            <span>{errorMsg}</span>
+            <button
+              type="button"
+              onClick={() => setErrorMsg('')}
+              className="font-semibold underline"
+            >
+              Dismiss
+            </button>
           </div>
         )}
 

@@ -76,6 +76,18 @@ export const CashierBillsPage: React.FC = () => {
     setSuccessMsg('');
   }, [selectedSessionId, bill.total]);
 
+  useEffect(() => {
+    if (!errorMsg) return;
+    const timer = setTimeout(() => setErrorMsg(''), 3500);
+    return () => clearTimeout(timer);
+  }, [errorMsg]);
+
+  useEffect(() => {
+    if (!successMsg) return;
+    const timer = setTimeout(() => setSuccessMsg(''), 3500);
+    return () => clearTimeout(timer);
+  }, [successMsg]);
+
   const receivedNum = Number(amountReceivedInput) || 0;
   const changePreview =
     receivedNum >= bill.total ? roundMoney(receivedNum - bill.total) : 0;
@@ -169,15 +181,29 @@ export const CashierBillsPage: React.FC = () => {
           {selectedSession && (
             <div className="lg:col-span-2 space-y-4">
               {errorMsg && (
-                <div className="flex items-start gap-2 rounded bg-red-600 px-4 py-2.5 text-sm text-white">
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                <div className="fixed left-1/2 top-4 z-50 flex -translate-x-1/2 items-center gap-3 rounded bg-red-600 px-4 py-2.5 text-sm text-white shadow-sm">
+                  <AlertTriangle className="h-4 w-4 shrink-0" />
                   <span>{errorMsg}</span>
+                  <button
+                    type="button"
+                    onClick={() => setErrorMsg('')}
+                    className="font-semibold underline"
+                  >
+                    Dismiss
+                  </button>
                 </div>
               )}
               {successMsg && (
-                <div className="flex items-start gap-2 rounded bg-green-600 px-4 py-2.5 text-sm text-white">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+                <div className="fixed left-1/2 top-4 z-50 flex -translate-x-1/2 items-center gap-3 rounded bg-green-600 px-4 py-2.5 text-sm text-white shadow-sm">
+                  <CheckCircle2 className="h-4 w-4 shrink-0" />
                   <span>{successMsg}</span>
+                  <button
+                    type="button"
+                    onClick={() => setSuccessMsg('')}
+                    className="font-semibold underline"
+                  >
+                    Dismiss
+                  </button>
                 </div>
               )}
 

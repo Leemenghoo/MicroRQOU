@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   CheckCircle2,
   ClipboardList,
@@ -46,6 +46,12 @@ export const CustomerMenuPage: React.FC = () => {
   // Submission feedback
   const [submitError, setSubmitError] = useState('');
   const [confirmedOrderRef, setConfirmedOrderRef] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!confirmedOrderRef) return;
+    const timer = setTimeout(() => setConfirmedOrderRef(null), 3500);
+    return () => clearTimeout(timer);
+  }, [confirmedOrderRef]);
 
   const activeCategories = useMemo(
     () =>
@@ -178,7 +184,7 @@ export const CustomerMenuPage: React.FC = () => {
     <div className="min-h-screen bg-gray-50 pb-24">
       {/* Restaurant Header */}
       <header className="sticky top-0 z-20 border-b border-gray-200 bg-white">
-        <div className="mx-auto flex max-w-2xl items-center justify-between px-4 py-3">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
           <div className="flex items-center gap-3">
             {restaurant.logoUrl ? (
               <img
@@ -215,7 +221,7 @@ export const CustomerMenuPage: React.FC = () => {
         </div>
 
         {/* Menu / Orders Tabs */}
-        <div className="mx-auto flex max-w-2xl border-t border-gray-200">
+        <div className="mx-auto flex max-w-5xl border-t border-gray-200">
           <button
             type="button"
             onClick={() => setActiveTab('menu')}
@@ -242,9 +248,9 @@ export const CustomerMenuPage: React.FC = () => {
         </div>
       </header>
 
-      <main className="mx-auto max-w-2xl px-4 py-4">
+      <main className="mx-auto max-w-5xl px-4 py-4">
         {confirmedOrderRef && (
-          <div className="mb-4 flex items-start justify-between gap-3 rounded-md border border-green-700 bg-green-600 p-3.5 text-white">
+          <div className="fixed left-1/2 top-4 z-50 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-start justify-between gap-3 rounded-md border border-green-700 bg-green-600 p-3.5 text-white shadow-sm">
             <div className="flex items-start gap-2.5">
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
               <div className="text-sm">
@@ -298,51 +304,44 @@ export const CustomerMenuPage: React.FC = () => {
               ))}
             </div>
 
-            {/* Menu Items List */}
-            <div className="space-y-3">
+            {/* Menu Items Grid (2 cols mobile, 4 cols desktop) */}
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
               {visibleItems.map((item) => (
                 <div
                   key={item.id}
                   onClick={() => item.isAvailable && openItemDetail(item)}
-                  className={`flex gap-3 rounded-md border border-gray-200 bg-white p-3 ${
+                  className={`flex flex-col overflow-hidden rounded-md border border-gray-200 bg-white ${
                     item.isAvailable
                       ? 'cursor-pointer hover:border-purple-600'
                       : 'opacity-70'
                   }`}
                 >
-                  {item.imageUrl ? (
-                    <img
-                      src={item.imageUrl}
-                      alt={item.name}
-                      className="h-20 w-20 shrink-0 rounded border border-gray-200 object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded border border-gray-200 bg-gray-100 text-xs text-gray-400">
-                      No image
-                    </div>
-                  )}
-
-                  <div className="flex min-w-0 flex-1 flex-col justify-between">
-                    <div>
-                      <div className="flex items-start justify-between gap-2">
-                        <h3 className="text-sm font-semibold text-gray-900">
-                          {item.name}
-                        </h3>
-                        {!item.isAvailable && (
-                          <span className="shrink-0 rounded bg-gray-600 px-2 py-0.5 text-[11px] font-medium text-white">
-                            Unavailable
-                          </span>
-                        )}
+                  <div className="relative aspect-square w-full shrink-0 overflow-hidden bg-gray-100">
+                    {item.imageUrl ? (
+                      <img
+                        src={item.imageUrl}
+                        alt={item.name}
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center text-xs text-gray-400">
+                        No image
                       </div>
-                      {item.description && (
-                        <p className="mt-0.5 line-clamp-2 text-xs text-gray-600">
-                          {item.description}
-                        </p>
-                      )}
-                    </div>
+                    )}
+                    {!item.isAvailable && (
+                      <span className="absolute right-2 top-2 rounded bg-gray-700 px-2 py-0.5 text-[11px] font-medium text-white">
+                        Unavailable
+                      </span>
+                    )}
+                  </div>
 
-                    <div className="mt-2 flex items-center justify-between">
-                      <span className="text-sm font-bold text-gray-900">
+                  <div className="flex flex-1 flex-col justify-between p-3">
+                    <h3 className="line-clamp-2 min-h-[2.5rem] text-sm font-semibold text-gray-900">
+                      {item.name}
+                    </h3>
+
+                    <div className="mt-3 flex items-center justify-between gap-2">
+                      <span className="text-base font-bold text-purple-700">
                         {formatCurrency(item.price, restaurant.currency)}
                       </span>
                       <button
@@ -352,7 +351,7 @@ export const CustomerMenuPage: React.FC = () => {
                           e.stopPropagation();
                           addToCart(item, 1, '');
                         }}
-                        className="inline-flex items-center gap-1 rounded bg-purple-700 px-2.5 py-1 text-xs font-medium text-white hover:bg-purple-800 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500"
+                        className="inline-flex items-center gap-1 rounded bg-purple-700 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-purple-800 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500"
                       >
                         <Plus className="h-3.5 w-3.5" />
                         Add
@@ -363,7 +362,7 @@ export const CustomerMenuPage: React.FC = () => {
               ))}
 
               {visibleItems.length === 0 && (
-                <div className="rounded-md border border-gray-200 bg-white p-6 text-center text-sm text-gray-500">
+                <div className="col-span-full rounded-md border border-gray-200 bg-white p-6 text-center text-sm text-gray-500">
                   No menu items available in this category.
                 </div>
               )}
@@ -464,7 +463,7 @@ export const CustomerMenuPage: React.FC = () => {
       {/* Sticky Bottom Cart Bar */}
       {cartItemCount > 0 && (
         <div className="fixed inset-x-0 bottom-0 z-20 border-t border-gray-200 bg-white p-3">
-          <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
+          <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
             <div>
               <p className="text-xs text-gray-500">
                 {cartItemCount} item(s) • {table.name}
@@ -500,7 +499,6 @@ export const CustomerMenuPage: React.FC = () => {
                 className="h-44 w-full rounded border border-gray-200 object-cover"
               />
             )}
-            <p className="text-sm text-gray-600">{detailItem.description}</p>
             <p className="text-base font-bold text-gray-900">
               {formatCurrency(detailItem.price, restaurant.currency)}
             </p>
@@ -565,7 +563,6 @@ export const CustomerMenuPage: React.FC = () => {
         open={cartOpen}
         onClose={() => setCartOpen(false)}
         title={`Your Cart — ${table.name}`}
-        subtitle="Review items before submitting to the cashier"
         maxWidthClass="max-w-md"
       >
         <div className="space-y-4">

@@ -32,19 +32,25 @@ export const CashierReceiptsPage: React.FC = () => {
             <tbody className="divide-y divide-gray-200">
               {state.receipts.map((rcp) => (
                 <tr key={rcp.id} className="hover:bg-gray-50">
-                  <td className="px-4 py-3 font-semibold text-gray-900">
+                  <td className="whitespace-nowrap px-4 py-3 font-semibold text-gray-900">
                     {rcp.reference}
                   </td>
-                  <td className="px-4 py-3 text-gray-700">{rcp.tableName}</td>
-                  <td className="px-4 py-3 text-gray-600">{rcp.sessionReference}</td>
-                  <td className="px-4 py-3 text-gray-700">{rcp.cashierName}</td>
-                  <td className="px-4 py-3 font-bold text-purple-700">
+                  <td className="whitespace-nowrap px-4 py-3 text-gray-700">
+                    {rcp.tableName}
+                  </td>
+                  <td className="whitespace-nowrap px-4 py-3 text-gray-600">
+                    {rcp.sessionReference}
+                  </td>
+                  <td className="whitespace-nowrap px-4 py-3 text-gray-700">
+                    {rcp.cashierName}
+                  </td>
+                  <td className="whitespace-nowrap px-4 py-3 font-bold text-purple-700">
                     {formatCurrency(rcp.total, state.restaurant.currency)}
                   </td>
-                  <td className="px-4 py-3 text-gray-500">
+                  <td className="whitespace-nowrap px-4 py-3 text-gray-500">
                     {formatDateTime(rcp.issuedAt)}
                   </td>
-                  <td className="px-4 py-3 text-right">
+                  <td className="whitespace-nowrap px-4 py-3 text-right">
                     <button
                       type="button"
                       onClick={() => setSelectedReceipt(rcp)}

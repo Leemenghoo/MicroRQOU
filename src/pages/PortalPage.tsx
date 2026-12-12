@@ -33,9 +33,6 @@ export const PortalPage: React.FC = () => {
               Reset Demo Data
             </button>
           </div>
-          {restaurant.description && (
-            <p className="mt-3 text-sm text-gray-600">{restaurant.description}</p>
-          )}
         </div>
 
         <h2 className="mt-6 text-xs font-semibold uppercase tracking-wider text-gray-500">
@@ -50,9 +47,6 @@ export const PortalPage: React.FC = () => {
               <Store className="h-5 w-5" />
               <h3 className="font-semibold text-gray-900">Owner Dashboard</h3>
             </div>
-            <p className="mt-1.5 text-sm text-gray-600">
-              Menu, categories, tables & QR codes, staff, reports, and settings.
-            </p>
           </Link>
 
           <Link
@@ -63,9 +57,6 @@ export const PortalPage: React.FC = () => {
               <CreditCard className="h-5 w-5" />
               <h3 className="font-semibold text-gray-900">Cashier Dashboard</h3>
             </div>
-            <p className="mt-1.5 text-sm text-gray-600">
-              Approve orders, manage tables, mark served, process cash payments & receipts.
-            </p>
           </Link>
 
           <Link
@@ -76,9 +67,6 @@ export const PortalPage: React.FC = () => {
               <ChefHat className="h-5 w-5" />
               <h3 className="font-semibold text-gray-900">Kitchen Display</h3>
             </div>
-            <p className="mt-1.5 text-sm text-gray-600">
-              View accepted orders, mark orders Preparing and Ready for pickup.
-            </p>
           </Link>
         </div>
 

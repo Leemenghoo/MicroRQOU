@@ -93,21 +93,25 @@ export const OwnerReportsPage: React.FC = () => {
                 const session = state.sessions.find((s) => s.id === payment.sessionId);
                 return (
                   <tr key={payment.id} className="hover:bg-gray-50">
-                    <td className="px-4 py-2.5 text-gray-600">
+                    <td className="whitespace-nowrap px-4 py-2.5 text-gray-600">
                       {formatDateTime(payment.paidAt)}
                     </td>
-                    <td className="px-4 py-2.5 font-medium text-gray-900">
+                    <td className="whitespace-nowrap px-4 py-2.5 font-medium text-gray-900">
                       {session?.reference ?? payment.sessionId} ({session?.tableName ?? '—'})
                     </td>
-                    <td className="px-4 py-2.5 text-gray-700">{payment.method}</td>
-                    <td className="px-4 py-2.5 text-gray-700">{payment.cashierName}</td>
-                    <td className="px-4 py-2.5 font-medium text-gray-900">
+                    <td className="whitespace-nowrap px-4 py-2.5 text-gray-700">
+                      {payment.method}
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-2.5 text-gray-700">
+                      {payment.cashierName}
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-2.5 font-medium text-gray-900">
                       {formatCurrency(payment.amountDue, state.restaurant.currency)}
                     </td>
-                    <td className="px-4 py-2.5 text-gray-700">
+                    <td className="whitespace-nowrap px-4 py-2.5 text-gray-700">
                       {formatCurrency(payment.amountReceived, state.restaurant.currency)}
                     </td>
-                    <td className="px-4 py-2.5 text-gray-700">
+                    <td className="whitespace-nowrap px-4 py-2.5 text-gray-700">
                       {formatCurrency(payment.changeDue, state.restaurant.currency)}
                     </td>
                   </tr>

@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   BellRing,
   CheckSquare,
+  ChevronDown,
   ClipboardList,
   CreditCard,
   LayoutDashboard,
@@ -126,17 +127,20 @@ export const CashierLayout: React.FC = () => {
           <label className="block text-[11px] font-semibold uppercase text-gray-500">
             Operator
           </label>
-          <select
-            value={cashierName}
-            onChange={(e) => setCashierName(e.target.value)}
-            className="mt-1 w-full rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-800 focus:border-purple-600 focus:outline-none"
-          >
-            {activeCashiers.map((c) => (
-              <option key={c.id} value={c.name}>
-                {c.name} ({c.role})
-              </option>
-            ))}
-          </select>
+          <div className="relative mt-1">
+            <select
+              value={cashierName}
+              onChange={(e) => setCashierName(e.target.value)}
+              className="w-full appearance-none rounded border border-gray-300 bg-white px-2.5 py-1.5 pr-8 text-xs font-medium text-gray-800 focus:border-purple-600 focus:outline-none"
+            >
+              {activeCashiers.map((c) => (
+                <option key={c.id} value={c.name}>
+                  {c.name} ({c.role})
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-500" />
+          </div>
         </div>
 
         <Link

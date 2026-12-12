@@ -74,20 +74,22 @@ export const OwnerOverviewPage: React.FC = () => {
             <tbody className="divide-y divide-gray-200">
               {orders.slice(0, 6).map((order) => (
                 <tr key={order.id} className="hover:bg-gray-50">
-                  <td className="px-4 py-2.5 font-medium text-gray-900">
+                  <td className="whitespace-nowrap px-4 py-2.5 font-medium text-gray-900">
                     {order.reference}
                   </td>
-                  <td className="px-4 py-2.5 text-gray-700">{order.tableName}</td>
+                  <td className="whitespace-nowrap px-4 py-2.5 text-gray-700">
+                    {order.tableName}
+                  </td>
                   <td className="px-4 py-2.5 text-gray-600">
                     {order.items.map((i) => `${i.quantity}x ${i.name}`).join(', ')}
                   </td>
-                  <td className="px-4 py-2.5 font-medium text-gray-900">
+                  <td className="whitespace-nowrap px-4 py-2.5 font-medium text-gray-900">
                     {formatCurrency(order.subtotal, restaurant.currency)}
                   </td>
-                  <td className="px-4 py-2.5">
+                  <td className="whitespace-nowrap px-4 py-2.5">
                     <StatusBadge status={order.status} />
                   </td>
-                  <td className="px-4 py-2.5 text-gray-500">
+                  <td className="whitespace-nowrap px-4 py-2.5 text-gray-500">
                     {formatDateTime(order.createdAt)}
                   </td>
                 </tr>

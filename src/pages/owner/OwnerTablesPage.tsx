@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Download, ExternalLink, Pencil, Plus, Printer, QrCode, Trash2 } from 'lucide-react';
 import { QRCodeCanvas } from 'qrcode.react';
 import { usePosStore } from '../../context/PosStoreContext';
@@ -10,6 +10,12 @@ import type { RestaurantTable } from '../../types/pos';
 export const OwnerTablesPage: React.FC = () => {
   const { state, addTable, updateTable, deleteTable } = usePosStore();
   const [errorBanner, setErrorBanner] = useState('');
+
+  useEffect(() => {
+    if (!errorBanner) return;
+    const timer = setTimeout(() => setErrorBanner(''), 3500);
+    return () => clearTimeout(timer);
+  }, [errorBanner]);
 
   // Delete confirmation
   const [deleteTarget, setDeleteTarget] = useState<RestaurantTable | null>(null);

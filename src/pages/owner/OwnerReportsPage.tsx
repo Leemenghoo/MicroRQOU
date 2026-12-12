@@ -33,12 +33,7 @@ export const OwnerReportsPage: React.FC = () => {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold text-gray-900">Daily Reports</h1>
-          <p className="mt-0.5 text-sm text-gray-600">
-            Operational summary based on recorded successful payments.
-          </p>
-        </div>
+        <h1 className="text-xl font-bold text-gray-900">Daily Reports</h1>
 
         <div className="flex items-center gap-2">
           <label className="text-sm font-medium text-gray-700">Date:</label>

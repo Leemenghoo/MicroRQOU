@@ -117,10 +117,6 @@ export const CashierBillsPage: React.FC = () => {
     <div className="space-y-5">
       <div>
         <h1 className="text-xl font-bold text-gray-900">Bills & Payments</h1>
-        <p className="mt-0.5 text-sm text-gray-600">
-          Review combined session bills, record cash payments, print receipts, and close
-          tables.
-        </p>
       </div>
 
       {activeSessions.length === 0 ? (

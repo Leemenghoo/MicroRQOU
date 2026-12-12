@@ -47,12 +47,7 @@ export const OwnerCategoriesPage: React.FC = () => {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold text-gray-900">Menu Categories</h1>
-          <p className="mt-0.5 text-sm text-gray-600">
-            Organize, reorder, or hide menu categories.
-          </p>
-        </div>
+        <h1 className="text-xl font-bold text-gray-900">Menu Categories</h1>
         <button
           type="button"
           onClick={openAdd}

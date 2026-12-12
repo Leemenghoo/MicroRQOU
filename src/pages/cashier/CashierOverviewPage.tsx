@@ -22,9 +22,6 @@ export const CashierOverviewPage: React.FC = () => {
     <div className="space-y-6">
       <div>
         <h1 className="text-xl font-bold text-gray-900">Cashier Overview</h1>
-        <p className="mt-0.5 text-sm text-gray-600">
-          Live summary of incoming orders, kitchen progress, deliveries, and tables.
-        </p>
       </div>
 
       {/* Summary Cards */}

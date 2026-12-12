@@ -61,9 +61,6 @@ export const CashierTablesPage: React.FC = () => {
     <div className="space-y-5">
       <div>
         <h1 className="text-xl font-bold text-gray-900">Active Tables</h1>
-        <p className="mt-0.5 text-sm text-gray-600">
-          Monitor table availability, active dining sessions, and order progress.
-        </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -6,7 +6,7 @@ import { formatCurrency, formatDateTime } from '../../utils/calculations';
 
 export const OwnerOverviewPage: React.FC = () => {
   const { state } = usePosStore();
-  const { restaurant, orders, sessions, tables, menuItems, payments } = state;
+  const { restaurant, orders, sessions, tables, payments } = state;
 
   const todayStr = new Date().toISOString().slice(0, 10);
   const todayOrders = orders.filter((o) => o.createdAt.slice(0, 10) === todayStr);
@@ -17,15 +17,11 @@ export const OwnerOverviewPage: React.FC = () => {
   ).length;
   const occupiedTables = tables.filter((t) => t.isActive && t.status === 'Occupied').length;
   const activeTables = tables.filter((t) => t.isActive).length;
-  const availableItems = menuItems.filter((m) => m.isActive && m.isAvailable).length;
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-xl font-bold text-gray-900">Owner Overview</h1>
-        <p className="mt-0.5 text-sm text-gray-600">
-          Daily summary and quick links for {restaurant.name}.
-        </p>
       </div>
 
       {/* Summary cards */}
@@ -49,31 +45,6 @@ export const OwnerOverviewPage: React.FC = () => {
           <p className="mt-1 text-2xl font-bold text-gray-900">
             {occupiedTables} / {activeTables}
           </p>
-        </div>
-      </div>
-
-      {/* Quick actions */}
-      <div className="rounded-md border border-gray-200 bg-white p-4">
-        <h2 className="text-sm font-semibold text-gray-900">Quick Management</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Link
-            to="/owner/menu"
-            className="rounded bg-purple-700 px-3.5 py-2 text-sm font-medium text-white hover:bg-purple-800"
-          >
-            Manage Menu ({availableItems} available)
-          </Link>
-          <Link
-            to="/owner/tables"
-            className="rounded border border-gray-300 bg-white px-3.5 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
-          >
-            Tables & QR Codes
-          </Link>
-          <Link
-            to="/owner/settings"
-            className="rounded border border-gray-300 bg-white px-3.5 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
-          >
-            Restaurant Settings
-          </Link>
         </div>
       </div>
 

@@ -151,9 +151,6 @@ export const KitchenDashboardPage: React.FC = () => {
               <h1 className="text-lg font-bold text-gray-900">
                 {state.restaurant.name} — Kitchen Display
               </h1>
-              <p className="text-xs text-gray-500">
-                Showing only cashier-approved orders
-              </p>
             </div>
           </div>
 

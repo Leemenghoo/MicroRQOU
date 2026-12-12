@@ -37,9 +37,6 @@ export const OwnerOrderHistoryPage: React.FC = () => {
     <div className="space-y-5">
       <div>
         <h1 className="text-xl font-bold text-gray-900">Order History</h1>
-        <p className="mt-0.5 text-sm text-gray-600">
-          Complete list of submitted, active, served, rejected, and cancelled orders.
-        </p>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-gray-200 bg-white p-3">

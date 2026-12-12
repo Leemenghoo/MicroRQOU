@@ -1,14 +1,18 @@
 import React, { useRef, useState } from 'react';
-import { Download, ExternalLink, Pencil, Plus, Printer, QrCode } from 'lucide-react';
+import { Download, ExternalLink, Pencil, Plus, Printer, QrCode, Trash2 } from 'lucide-react';
 import { QRCodeCanvas } from 'qrcode.react';
 import { usePosStore } from '../../context/PosStoreContext';
 import { Modal } from '../../components/ui/Modal';
+import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { StatusBadge } from '../../components/ui/StatusBadge';
 import type { RestaurantTable } from '../../types/pos';
 
 export const OwnerTablesPage: React.FC = () => {
-  const { state, addTable, updateTable } = usePosStore();
+  const { state, addTable, updateTable, deleteTable } = usePosStore();
   const [errorBanner, setErrorBanner] = useState('');
+
+  // Delete confirmation
+  const [deleteTarget, setDeleteTarget] = useState<RestaurantTable | null>(null);
 
   // Add/Edit table modal
   const [formOpen, setFormOpen] = useState(false);
@@ -48,6 +52,16 @@ export const OwnerTablesPage: React.FC = () => {
     if (!res.ok && res.error) {
       setErrorBanner(res.error);
     }
+  };
+
+  const handleConfirmDelete = () => {
+    if (!deleteTarget) return;
+    setErrorBanner('');
+    const res = deleteTable(deleteTarget.id);
+    if (!res.ok && res.error) {
+      setErrorBanner(res.error);
+    }
+    setDeleteTarget(null);
   };
 
   const getQrUrl = (tableId: string) =>
@@ -91,12 +105,7 @@ export const OwnerTablesPage: React.FC = () => {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold text-gray-900">Tables & QR Codes</h1>
-          <p className="mt-0.5 text-sm text-gray-600">
-            Manage dining tables and generate table-specific ordering QR codes.
-          </p>
-        </div>
+        <h1 className="text-xl font-bold text-gray-900">Tables & QR Codes</h1>
         <button
           type="button"
           onClick={openAdd}
@@ -108,7 +117,7 @@ export const OwnerTablesPage: React.FC = () => {
       </div>
 
       {errorBanner && (
-        <div className="flex items-center justify-between rounded border border-red-300 bg-red-600 px-4 py-2.5 text-sm text-white">
+        <div className="fixed left-1/2 top-4 z-50 flex -translate-x-1/2 items-center gap-3 rounded border border-red-300 bg-red-600 px-4 py-2.5 text-sm text-white shadow-sm">
           <span>{errorBanner}</span>
           <button
             type="button"
@@ -178,6 +187,17 @@ export const OwnerTablesPage: React.FC = () => {
                 >
                   {table.isActive ? 'Active' : 'Inactive'}
                 </button>
+                {!table.isActive && (
+                  <button
+                    type="button"
+                    onClick={() => setDeleteTarget(table)}
+                    className="inline-flex items-center gap-1 rounded bg-red-600 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-red-700"
+                    title="Delete inactive table"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    Delete
+                  </button>
+                )}
               </div>
             </div>
           );
@@ -273,6 +293,20 @@ export const OwnerTablesPage: React.FC = () => {
           </div>
         )}
       </Modal>
+
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={handleConfirmDelete}
+        title="Delete Table"
+        message={
+          deleteTarget
+            ? `Are you sure you want to permanently delete "${deleteTarget.name}"?`
+            : ''
+        }
+        confirmLabel="Delete Table"
+        variant="danger"
+      />
     </div>
   );
 };

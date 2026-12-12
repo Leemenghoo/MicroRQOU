@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Pencil, Plus, Search } from 'lucide-react';
+import { ChevronDown, Pencil, Plus, Search } from 'lucide-react';
 import { usePosStore } from '../../context/PosStoreContext';
 import { Modal } from '../../components/ui/Modal';
 import type { MenuItem } from '../../types/pos';
@@ -116,15 +116,22 @@ export const OwnerMenuPage: React.FC = () => {
   const getCategoryName = (catId: string) =>
     categories.find((c) => c.id === catId)?.name ?? 'Uncategorized';
 
+  const handleImageFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setForm((f) => ({ ...f, imageUrl: reader.result as string }));
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold text-gray-900">Menu Items</h1>
-          <p className="mt-0.5 text-sm text-gray-600">
-            Manage dishes, prices, and customer availability.
-          </p>
-        </div>
+        <h1 className="text-xl font-bold text-gray-900">Menu Items</h1>
         <button
           type="button"
           onClick={openAddModal}
@@ -296,17 +303,20 @@ export const OwnerMenuPage: React.FC = () => {
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label className="block text-sm font-medium text-gray-700">Category</label>
-              <select
-                value={form.categoryId}
-                onChange={(e) => setForm((f) => ({ ...f, categoryId: e.target.value }))}
-                className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-purple-600 focus:outline-none"
-              >
-                {categories.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
+              <div className="relative mt-1">
+                <select
+                  value={form.categoryId}
+                  onChange={(e) => setForm((f) => ({ ...f, categoryId: e.target.value }))}
+                  className="w-full appearance-none rounded border border-gray-300 bg-white px-3 py-2 pr-9 text-sm focus:border-purple-600 focus:outline-none"
+                >
+                  {categories.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
+              </div>
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700">
@@ -336,14 +346,36 @@ export const OwnerMenuPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700">Image URL</label>
-            <input
-              type="url"
-              value={form.imageUrl}
-              onChange={(e) => setForm((f) => ({ ...f, imageUrl: e.target.value }))}
-              className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-purple-600 focus:outline-none"
-              placeholder="https://..."
-            />
+            <label className="block text-sm font-medium text-gray-700">
+              Item Image (URL or Local File)
+            </label>
+            <div className="mt-1 flex flex-wrap items-center gap-2">
+              <input
+                type="text"
+                value={form.imageUrl}
+                onChange={(e) => setForm((f) => ({ ...f, imageUrl: e.target.value }))}
+                className="min-w-0 flex-1 rounded border border-gray-300 px-3 py-2 text-sm focus:border-purple-600 focus:outline-none"
+                placeholder="https://... or choose image"
+              />
+              <label className="cursor-pointer rounded border border-gray-300 bg-white px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50">
+                Choose Image
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageFile}
+                  className="hidden"
+                />
+              </label>
+              {form.imageUrl && (
+                <button
+                  type="button"
+                  onClick={() => setForm((f) => ({ ...f, imageUrl: '' }))}
+                  className="rounded border border-gray-300 bg-white px-2.5 py-2 text-xs text-gray-600 hover:bg-gray-50"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
             {form.imageUrl && (
               <img
                 src={form.imageUrl}

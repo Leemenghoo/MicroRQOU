@@ -43,10 +43,6 @@ export const CashierReadyPage: React.FC = () => {
         <h1 className="text-xl font-bold text-gray-900">
           Ready for Delivery ({readyOrders.length})
         </h1>
-        <p className="mt-0.5 text-sm text-gray-600">
-          Mark orders as Served after the waiter physically delivers them and confirms
-          with you.
-        </p>
       </div>
 
       {errorMsg && (

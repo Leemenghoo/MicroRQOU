@@ -13,9 +13,6 @@ export const CashierReceiptsPage: React.FC = () => {
     <div className="space-y-5">
       <div>
         <h1 className="text-xl font-bold text-gray-900">Receipts</h1>
-        <p className="mt-0.5 text-sm text-gray-600">
-          View and print issued payment receipts.
-        </p>
       </div>
 
       <div className="overflow-hidden rounded-md border border-gray-200 bg-white">

@@ -23,7 +23,7 @@ const NAV_ITEMS = [
   { to: '/owner/staff', label: 'Staff', icon: Users, end: false },
   { to: '/owner/orders', label: 'Order History', icon: ClipboardList, end: false },
   { to: '/owner/reports', label: 'Reports', icon: BarChart3, end: false },
-  { to: '/owner/settings', label: 'Restaurant Settings', icon: Settings, end: false },
+  { to: '/owner/settings', label: 'Settings', icon: Settings, end: false },
 ];
 
 export const OwnerLayout: React.FC = () => {
@@ -93,7 +93,9 @@ export const OwnerLayout: React.FC = () => {
   return (
     <div className="flex min-h-screen bg-gray-50">
       {/* Desktop sidebar */}
-      <aside className="hidden w-60 shrink-0 lg:block">{navContent}</aside>
+      <aside className="hidden w-60 shrink-0 lg:sticky lg:top-0 lg:block lg:h-screen">
+        {navContent}
+      </aside>
 
       {/* Mobile sidebar drawer */}
       {mobileNavOpen && (

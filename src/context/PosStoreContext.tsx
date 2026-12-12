@@ -54,6 +54,7 @@ interface PosStoreContextValue {
   updateMenuItem: (id: string, patch: Partial<MenuItem>) => void;
   addTable: (name: string) => void;
   updateTable: (id: string, patch: Partial<Pick<RestaurantTable, 'name' | 'isActive'>>) => ActionResult;
+  deleteTable: (id: string) => ActionResult;
   addStaff: (member: Omit<StaffMember, 'id'>) => void;
   updateStaff: (id: string, patch: Partial<StaffMember>) => void;
   // Customer actions
@@ -235,6 +236,31 @@ export const PosStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       updateStore((prev) => ({
         ...prev,
         tables: prev.tables.map((t) => (t.id === id ? { ...t, ...patch } : t)),
+      }));
+      return { ok: true };
+    },
+    [state.tables, updateStore]
+  );
+
+  const deleteTable = useCallback(
+    (id: string): ActionResult => {
+      const target = state.tables.find((t) => t.id === id);
+      if (!target) return { ok: false, error: 'Table not found.' };
+      if (target.isActive) {
+        return {
+          ok: false,
+          error: 'Deactivate the table first before deleting it.',
+        };
+      }
+      if (target.status === 'Occupied' || target.activeSessionId) {
+        return {
+          ok: false,
+          error: 'Cannot delete a table with an active dining session.',
+        };
+      }
+      updateStore((prev) => ({
+        ...prev,
+        tables: prev.tables.filter((t) => t.id !== id),
       }));
       return { ok: true };
     },
@@ -632,6 +658,7 @@ export const PosStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         updateMenuItem,
         addTable,
         updateTable,
+        deleteTable,
         addStaff,
         updateStaff,
         submitCustomerOrder,

@@ -84,10 +84,6 @@ export const CashierIncomingPage: React.FC = () => {
         <h1 className="text-xl font-bold text-gray-900">
           Incoming Orders ({pendingOrders.length})
         </h1>
-        <p className="mt-0.5 text-sm text-gray-600">
-          Review, edit if needed, and approve or reject customer orders before sending
-          to the kitchen.
-        </p>
       </div>
 
       {actionError && (

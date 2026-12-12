@@ -152,7 +152,9 @@ export const CashierLayout: React.FC = () => {
 
   return (
     <div className="flex min-h-screen bg-gray-50">
-      <aside className="hidden w-60 shrink-0 lg:block">{navContent}</aside>
+      <aside className="hidden w-60 shrink-0 lg:sticky lg:top-0 lg:block lg:h-screen">
+        {navContent}
+      </aside>
 
       {mobileNavOpen && (
         <div className="fixed inset-0 z-40 flex lg:hidden">

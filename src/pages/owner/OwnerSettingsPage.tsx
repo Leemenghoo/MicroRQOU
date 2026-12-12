@@ -1,13 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { usePosStore } from '../../context/PosStoreContext';
 import type { RestaurantSettings } from '../../types/pos';
 
-const CURRENCIES = ['USD', 'KHR', 'THB', 'EUR', 'GBP'];
+const CURRENCIES = ['USD', 'KHR', 'EUR', 'GBP'];
 
 export const OwnerSettingsPage: React.FC = () => {
   const { state, updateRestaurantSettings } = usePosStore();
   const [form, setForm] = useState<RestaurantSettings>(state.restaurant);
   const [savedBanner, setSavedBanner] = useState(false);
+
+  useEffect(() => {
+    setForm(state.restaurant);
+  }, [state.restaurant]);
 
   const handleLogoFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -35,14 +40,11 @@ export const OwnerSettingsPage: React.FC = () => {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-bold text-gray-900">Restaurant Settings</h1>
-        <p className="mt-0.5 text-sm text-gray-600">
-          Update restaurant profile, logo, currency, tax, and service charge rules.
-        </p>
+        <h1 className="text-xl font-bold text-gray-900">Settings</h1>
       </div>
 
       {savedBanner && (
-        <div className="rounded bg-green-600 px-4 py-2.5 text-sm font-medium text-white">
+        <div className="fixed left-1/2 top-4 z-50 -translate-x-1/2 rounded bg-green-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm">
           Restaurant settings saved.
         </div>
       )}
@@ -110,17 +112,20 @@ export const OwnerSettingsPage: React.FC = () => {
 
             <div>
               <label className="block text-sm font-medium text-gray-700">Currency</label>
-              <select
-                value={form.currency}
-                onChange={(e) => setForm((f) => ({ ...f, currency: e.target.value }))}
-                className="mt-1 w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-purple-600 focus:outline-none"
-              >
-                {CURRENCIES.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
+              <div className="relative mt-1">
+                <select
+                  value={form.currency}
+                  onChange={(e) => setForm((f) => ({ ...f, currency: e.target.value }))}
+                  className="w-full appearance-none rounded border border-gray-300 bg-white px-3 py-2 pr-9 text-sm focus:border-purple-600 focus:outline-none"
+                >
+                  {CURRENCIES.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
+              </div>
             </div>
           </div>
 
